@@ -351,6 +351,88 @@ function medical_clinic_breadcrumbs_schema() {
 }
 
 /**
+ * Display breadcrumbs navigation
+ */
+function medical_clinic_breadcrumb() {
+    if (is_front_page()) {
+        return;
+    }
+
+    $breadcrumbs = array();
+    $breadcrumbs[] = array(
+        'title' => __('Home', 'medical-clinic'),
+        'url' => home_url('/'),
+        'current' => false
+    );
+
+    if (is_category() || is_single()) {
+        $categories = get_the_category();
+        if (!empty($categories)) {
+            $breadcrumbs[] = array(
+                'title' => $categories[0]->name,
+                'url' => get_category_link($categories[0]->term_id),
+                'current' => is_category()
+            );
+        }
+
+        if (is_single()) {
+            $breadcrumbs[] = array(
+                'title' => get_the_title(),
+                'url' => '',
+                'current' => true
+            );
+        }
+    } elseif (is_page()) {
+        $ancestors = get_post_ancestors(get_the_ID());
+        $ancestors = array_reverse($ancestors);
+
+        foreach ($ancestors as $ancestor) {
+            $breadcrumbs[] = array(
+                'title' => get_the_title($ancestor),
+                'url' => get_permalink($ancestor),
+                'current' => false
+            );
+        }
+
+        $breadcrumbs[] = array(
+            'title' => get_the_title(),
+            'url' => '',
+            'current' => true
+        );
+    } elseif (is_search()) {
+        $breadcrumbs[] = array(
+            'title' => sprintf(__('Search Results for: %s', 'medical-clinic'), get_search_query()),
+            'url' => '',
+            'current' => true
+        );
+    } elseif (is_404()) {
+        $breadcrumbs[] = array(
+            'title' => __('Page Not Found', 'medical-clinic'),
+            'url' => '',
+            'current' => true
+        );
+    }
+
+    if (!empty($breadcrumbs)) {
+        echo '<nav class="breadcrumb" aria-label="' . esc_attr__('Breadcrumb', 'medical-clinic') . '">';
+        echo '<div class="container">';
+        echo '<ol class="breadcrumb-list">';
+
+        foreach ($breadcrumbs as $crumb) {
+            if ($crumb['current']) {
+                echo '<li class="breadcrumb-item current">' . esc_html($crumb['title']) . '</li>';
+            } else {
+                echo '<li class="breadcrumb-item"><a href="' . esc_url($crumb['url']) . '">' . esc_html($crumb['title']) . '</a></li>';
+            }
+        }
+
+        echo '</ol>';
+        echo '</div>';
+        echo '</nav>';
+    }
+}
+
+/**
  * Add robots meta tag
  */
 function medical_clinic_robots_meta() {

@@ -333,61 +333,6 @@ function medical_clinic_get_patient_records($patient_id) {
 }
 
 /**
- * Get doctor appointments
- */
-function medical_clinic_get_doctor_appointments($doctor_id, $status = 'all', $limit = -1) {
-    $args = array(
-        'post_type' => 'appointment',
-        'posts_per_page' => $limit,
-        'meta_query' => array(
-            array(
-                'key' => '_medical_clinic_appointment_doctor',
-                'value' => $doctor_id,
-                'compare' => '='
-            )
-        ),
-        'orderby' => 'meta_value',
-        'meta_key' => '_medical_clinic_appointment_date',
-        'order' => 'ASC'
-    );
-
-    if ($status !== 'all') {
-        $args['meta_query'][] = array(
-            'key' => '_medical_clinic_appointment_status',
-            'value' => $status,
-            'compare' => '='
-        );
-    }
-
-    return get_posts($args);
-}
-
-/**
- * Get patient appointments
- */
-function medical_clinic_get_patient_appointments($patient_id, $status = 'all', $limit = -1) {
-    $args = array(
-        'post_type' => 'appointment',
-        'author' => $patient_id,
-        'posts_per_page' => $limit,
-        'meta_query' => array(),
-        'orderby' => 'meta_value',
-        'meta_key' => '_medical_clinic_appointment_date',
-        'order' => 'ASC'
-    );
-
-    if ($status !== 'all') {
-        $args['meta_query'][] = array(
-            'key' => '_medical_clinic_appointment_status',
-            'value' => $status,
-            'compare' => '='
-        );
-    }
-
-    return get_posts($args);
-}
-
-/**
  * Format appointment date and time
  */
 function medical_clinic_format_appointment_datetime($date, $time) {
@@ -728,6 +673,99 @@ function medical_clinic_get_health_articles($category = '', $limit = 6) {
     }
 
     return get_posts($args);
+}
+
+/**
+ * Get login form HTML
+ */
+function medical_clinic_get_login_form() {
+    ob_start();
+    ?>
+    <form method="post" action="<?php echo wp_login_url(); ?>" class="medical-clinic-form login-form">
+        <?php wp_nonce_field('medical_clinic_login', 'login_nonce'); ?>
+
+        <div class="form-group">
+            <label for="user_login"><?php _e('Username or Email', 'medical-clinic'); ?></label>
+            <input type="text" name="log" id="user_login" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="user_pass"><?php _e('Password', 'medical-clinic'); ?></label>
+            <input type="password" name="pwd" id="user_pass" class="form-control" required>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <label>
+                <input type="checkbox" name="rememberme" id="rememberme" value="forever">
+                <?php _e('Remember Me', 'medical-clinic'); ?>
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" name="wp-submit" class="btn btn-primary btn-block">
+                <?php _e('Login', 'medical-clinic'); ?>
+            </button>
+        </div>
+
+        <input type="hidden" name="redirect_to" value="<?php echo esc_url(home_url('/patient-portal')); ?>">
+    </form>
+    <?php
+    return ob_get_clean();
+}
+
+/**
+ * Get registration form HTML
+ */
+function medical_clinic_get_register_form() {
+    if (!get_option('users_can_register')) {
+        return '<p>' . __('Registration is currently disabled.', 'medical-clinic') . '</p>';
+    }
+
+    ob_start();
+    ?>
+    <form method="post" action="<?php echo wp_registration_url(); ?>" class="medical-clinic-form register-form">
+        <?php wp_nonce_field('medical_clinic_register', 'register_nonce'); ?>
+
+        <div class="form-group">
+            <label for="user_login"><?php _e('Username', 'medical-clinic'); ?></label>
+            <input type="text" name="user_login" id="user_login" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="user_email"><?php _e('Email', 'medical-clinic'); ?></label>
+            <input type="email" name="user_email" id="user_email" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="first_name"><?php _e('First Name', 'medical-clinic'); ?></label>
+            <input type="text" name="first_name" id="first_name" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="last_name"><?php _e('Last Name', 'medical-clinic'); ?></label>
+            <input type="text" name="last_name" id="last_name" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone"><?php _e('Phone Number', 'medical-clinic'); ?></label>
+            <input type="tel" name="phone" id="phone" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="emergency_contact"><?php _e('Emergency Contact', 'medical-clinic'); ?></label>
+            <input type="text" name="emergency_contact" id="emergency_contact" class="form-control">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" name="wp-submit" class="btn btn-primary btn-block">
+                <?php _e('Register', 'medical-clinic'); ?>
+            </button>
+        </div>
+
+        <input type="hidden" name="redirect_to" value="<?php echo esc_url(home_url('/patient-portal')); ?>">
+    </form>
+    <?php
+    return ob_get_clean();
 }
 
 /**

@@ -12,6 +12,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Define theme version
+if (!defined('MEDICAL_CLINIC_VERSION')) {
+    define('MEDICAL_CLINIC_VERSION', '1.0.0');
+}
+
 /**
  * Theme setup
  */
@@ -122,8 +127,8 @@ function medical_clinic_scripts() {
     wp_enqueue_style('medical-clinic-style', get_stylesheet_uri(), array(), '1.0.0');
     wp_enqueue_style('medical-clinic-main', get_template_directory_uri() . '/assets/css/main.css', array(), '1.0.0');
 
-    wp_enqueue_script('medical-clinic-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), '1.0.0', true);
-    wp_enqueue_script('medical-clinic-main', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), '1.0.0', true);
+    wp_enqueue_script('medical-clinic-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), MEDICAL_CLINIC_VERSION, true);
+    wp_enqueue_script('medical-clinic-main', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), MEDICAL_CLINIC_VERSION, true);
 
     if (is_singular() && comments_open() && get_option('thread_comments')) {
         wp_enqueue_script('comment-reply');
@@ -218,16 +223,6 @@ require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/utilities.php';
 
 /**
- * Accessibility functions.
- */
-require get_template_directory() . '/inc/accessibility.php';
-
-/**
- * Performance optimizations.
- */
-require get_template_directory() . '/inc/performance.php';
-
-/**
  * Custom user roles.
  */
 function medical_clinic_add_roles() {
@@ -242,50 +237,6 @@ function medical_clinic_add_roles() {
     ));
 }
 add_action('init', 'medical_clinic_add_roles');
-
-/**
- * Add custom body classes.
- */
-function medical_clinic_body_classes($classes) {
-    // Adds a class of hfeed to non-singular pages.
-    if (!is_singular()) {
-        $classes[] = 'hfeed';
-    }
-
-    // Adds a class of no-sidebar when there is no sidebar present.
-    if (!is_active_sidebar('sidebar-1')) {
-        $classes[] = 'no-sidebar';
-    }
-
-    return $classes;
-}
-add_filter('body_class', 'medical_clinic_body_classes');
-
-/**
- * Add a pingback url auto-discovery header for single posts, pages, or attachments.
- */
-function medical_clinic_pingback_header() {
-    if (is_singular() && pings_open()) {
-        printf('<link rel="pingback" href="%s">', esc_url(get_bloginfo('pingback_url')));
-    }
-}
-add_action('wp_head', 'medical_clinic_pingback_header');
-
-/**
- * Custom excerpt length.
- */
-function medical_clinic_excerpt_length($length) {
-    return 30;
-}
-add_filter('excerpt_length', 'medical_clinic_excerpt_length', 999);
-
-/**
- * Custom excerpt more.
- */
-function medical_clinic_excerpt_more($more) {
-    return '...';
-}
-add_filter('excerpt_more', 'medical_clinic_excerpt_more');
 
 /**
  * Custom login logo.
@@ -399,17 +350,6 @@ function medical_clinic_pagination() {
 }
 
 /**
- * Get reading time.
- */
-function medical_clinic_reading_time() {
-    $content = get_post_field('post_content', get_the_ID());
-    $word_count = str_word_count(strip_tags($content));
-    $reading_time = ceil($word_count / 200); // Assuming 200 words per minute
-
-    return $reading_time . ' min read';
-}
-
-/**
  * Get related posts.
  */
 function medical_clinic_related_posts($post_id, $number_posts = 3) {
@@ -433,75 +373,6 @@ function medical_clinic_related_posts($post_id, $number_posts = 3) {
 
     return get_posts($args);
 }
-
-/**
- * Custom archive title.
- */
-function medical_clinic_archive_title($title) {
-    if (is_category()) {
-        $title = single_cat_title('', false);
-    } elseif (is_tag()) {
-        $title = single_tag_title('', false);
-    } elseif (is_author()) {
-        $title = '<span class="vcard">' . get_the_author() . '</span>';
-    } elseif (is_post_type_archive()) {
-        $title = post_type_archive_title('', false);
-    } elseif (is_tax()) {
-        $title = single_term_title('', false);
-    }
-
-    return $title;
-}
-add_filter('get_the_archive_title', 'medical_clinic_archive_title');
-
-/**
- * Add schema markup to posts.
- */
-function medical_clinic_schema_markup() {
-    if (is_single()) {
-        global $post;
-        $schema = array(
-            '@context' => 'https://schema.org',
-            '@type' => 'Article',
-            'headline' => get_the_title(),
-            'author' => array(
-                '@type' => 'Person',
-                'name' => get_the_author(),
-            ),
-            'datePublished' => get_the_date('c'),
-            'dateModified' => get_the_modified_date('c'),
-        );
-
-        echo '<script type="application/ld+json">' . json_encode($schema) . '</script>';
-    }
-}
-add_action('wp_head', 'medical_clinic_schema_markup');
-
-/**
- * Lazy load images.
- */
-function medical_clinic_lazy_load_images($content) {
-    if (is_feed() || is_preview()) {
-        return $content;
-    }
-
-    $content = preg_replace('/<img(.*?)src=/i', '<img$1data-src=', $content);
-    $content = preg_replace('/<img(.*?)class=["\'](.*?)["\'](.*?)>/i', '<img$1class="$2 lazy"$3>', $content);
-    $content = preg_replace('/<img(.*?)(?!class=)(.*?)>/i', '<img$1 class="lazy"$2>', $content);
-
-    return $content;
-}
-add_filter('the_content', 'medical_clinic_lazy_load_images');
-add_filter('post_thumbnail_html', 'medical_clinic_lazy_load_images');
-add_filter('get_avatar', 'medical_clinic_lazy_load_images');
-
-/**
- * Add lazy load script.
- */
-function medical_clinic_lazy_load_script() {
-    wp_enqueue_script('lazy-load', get_template_directory_uri() . '/assets/js/lazy-load.js', array(), '1.0.0', true);
-}
-add_action('wp_enqueue_scripts', 'medical_clinic_lazy_load_script');
 
 /**
  * Custom 404 page.
@@ -671,162 +542,6 @@ function medical_clinic_privacy_notice() {
 add_action('wp_footer', 'medical_clinic_privacy_notice');
 
 /**
- * Custom admin settings.
- */
-function medical_clinic_admin_menu() {
-    add_menu_page(
-        __('Medical Clinic Settings', 'medical-clinic'),
-        __('Clinic Settings', 'medical-clinic'),
-        'manage_options',
-        'medical-clinic-settings',
-        'medical_clinic_settings_page',
-        'dashicons-admin-generic',
-        30
-    );
-}
-add_action('admin_menu', 'medical_clinic_admin_menu');
-
-function medical_clinic_settings_page() {
-    ?>
-    <div class="wrap">
-        <h1><?php esc_html_e('Medical Clinic Settings', 'medical-clinic'); ?></h1>
-        <form method="post" action="options.php">
-            <?php
-            settings_fields('medical_clinic_settings');
-            do_settings_sections('medical_clinic_settings');
-            submit_button();
-            ?>
-        </form>
-    </div>
-    <?php
-}
-
-function medical_clinic_settings_init() {
-    register_setting('medical_clinic_settings', 'medical_clinic_emergency_message');
-    register_setting('medical_clinic_settings', 'medical_clinic_show_emergency');
-
-    add_settings_section(
-        'medical_clinic_emergency_section',
-        __('Emergency Settings', 'medical-clinic'),
-        null,
-        'medical_clinic_settings'
-    );
-
-    add_settings_field(
-        'medical_clinic_emergency_message',
-        __('Emergency Message', 'medical-clinic'),
-        'medical_clinic_emergency_message_callback',
-        'medical_clinic_settings',
-        'medical_clinic_emergency_section'
-    );
-
-    add_settings_field(
-        'medical_clinic_show_emergency',
-        __('Show Emergency Banner', 'medical-clinic'),
-        'medical_clinic_show_emergency_callback',
-        'medical_clinic_settings',
-        'medical_clinic_emergency_section'
-    );
-}
-add_action('admin_init', 'medical_clinic_settings_init');
-
-function medical_clinic_emergency_message_callback() {
-    $message = get_option('medical_clinic_emergency_message');
-    echo '<textarea name="medical_clinic_emergency_message" rows="3" cols="50">' . esc_textarea($message) . '</textarea>';
-}
-
-function medical_clinic_show_emergency_callback() {
-    $show = get_option('medical_clinic_show_emergency');
-    echo '<input type="checkbox" name="medical_clinic_show_emergency" value="1"' . checked(1, $show, false) . ' />';
-}
-
-/**
- * Custom Gutenberg blocks.
- */
-function medical_clinic_register_blocks() {
-    wp_register_script(
-        'medical-clinic-blocks',
-        get_template_directory_uri() . '/assets/js/blocks.js',
-        array('wp-blocks', 'wp-element', 'wp-editor'),
-        '1.0.0'
-    );
-
-    register_block_type('medical-clinic/doctor-cards', array(
-        'editor_script' => 'medical-clinic-blocks',
-        'render_callback' => 'medical_clinic_doctor_cards_block_render',
-    ));
-
-    register_block_type('medical-clinic/appointment-cta', array(
-        'editor_script' => 'medical-clinic-blocks',
-        'render_callback' => 'medical_clinic_appointment_cta_block_render',
-    ));
-
-    register_block_type('medical-clinic/medical-stats', array(
-        'editor_script' => 'medical-clinic-blocks',
-        'render_callback' => 'medical_clinic_medical_stats_block_render',
-    ));
-}
-add_action('init', 'medical_clinic_register_blocks');
-
-function medical_clinic_doctor_cards_block_render($attributes) {
-    ob_start();
-    ?>
-    <div class="wp-block-doctor-cards">
-        <?php
-        $args = array(
-            'post_type' => 'doctor',
-            'posts_per_page' => isset($attributes['numberOfDoctors']) ? $attributes['numberOfDoctors'] : 3,
-        );
-        $doctors = new WP_Query($args);
-        if ($doctors->have_posts()) {
-            while ($doctors->have_posts()) {
-                $doctors->the_post();
-                get_template_part('template-parts/content', 'doctor-card');
-            }
-        }
-        wp_reset_postdata();
-        ?>
-    </div>
-    <?php
-    return ob_get_clean();
-}
-
-function medical_clinic_appointment_cta_block_render($attributes) {
-    ob_start();
-    ?>
-    <div class="wp-block-appointment-cta">
-        <h2><?php echo esc_html($attributes['title'] ?? 'Book an Appointment'); ?></h2>
-        <p><?php echo esc_html($attributes['description'] ?? 'Schedule your visit today.'); ?></p>
-        <a href="<?php echo esc_url($attributes['buttonUrl'] ?? '#'); ?>" class="btn btn-primary">
-            <?php echo esc_html($attributes['buttonText'] ?? 'Book Now'); ?>
-        </a>
-    </div>
-    <?php
-    return ob_get_clean();
-}
-
-function medical_clinic_medical_stats_block_render($attributes) {
-    ob_start();
-    ?>
-    <div class="wp-block-medical-stats">
-        <div class="stat">
-            <div class="stat-number"><?php echo esc_html($attributes['patientsServed'] ?? '1000+'); ?></div>
-            <div class="stat-label">Patients Served</div>
-        </div>
-        <div class="stat">
-            <div class="stat-number"><?php echo esc_html($attributes['doctors'] ?? '50+'); ?></div>
-            <div class="stat-label">Expert Doctors</div>
-        </div>
-        <div class="stat">
-            <div class="stat-number"><?php echo esc_html($attributes['years'] ?? '20+'); ?></div>
-            <div class="stat-label">Years of Experience</div>
-        </div>
-    </div>
-    <?php
-    return ob_get_clean();
-}
-
-/**
  * Custom page templates.
  */
 function medical_clinic_page_templates($templates) {
@@ -850,28 +565,31 @@ function medical_clinic_redirect_page_template($template) {
 add_filter('template_include', 'medical_clinic_redirect_page_template');
 
 /**
- * Include required files.
+ * Default navigation menu fallback
  */
-$inc_files = array(
-    'inc/template-tags.php',
-    'inc/template-functions.php',
-    'inc/customizer.php',
-    'inc/custom-post-types.php',
-    'inc/meta-boxes.php',
-    'inc/appointments.php',
-    'inc/patient-portal.php',
-    'inc/medical-tools.php',
-    'inc/security.php',
-    'inc/admin.php',
-    'inc/blocks.php',
-    'inc/schema.php',
-    'inc/accessibility.php',
-    'inc/performance.php',
-);
-
-foreach ($inc_files as $file) {
-    $filepath = get_template_directory() . '/' . $file;
-    if (file_exists($filepath)) {
-        require $filepath;
-    }
+function medical_clinic_default_menu() {
+    ?>
+    <ul id="primary-menu" class="primary-menu">
+        <li class="menu-item<?php if (is_front_page()) echo ' current-menu-item'; ?>">
+            <a href="<?php echo esc_url(home_url('/')); ?>"><?php _e('Home', 'medical-clinic'); ?></a>
+        </li>
+        <li class="menu-item<?php if (is_page('services') || is_post_type_archive('medical_service')) echo ' current-menu-item'; ?>">
+            <a href="<?php echo esc_url(home_url('/services')); ?>"><?php _e('Services', 'medical-clinic'); ?></a>
+        </li>
+        <li class="menu-item<?php if (is_page('doctors') || is_post_type_archive('doctor')) echo ' current-menu-item'; ?>">
+            <a href="<?php echo esc_url(home_url('/doctors')); ?>"><?php _e('Doctors', 'medical-clinic'); ?></a>
+        </li>
+        <li class="menu-item<?php if (is_page('book-appointment')) echo ' current-menu-item'; ?>">
+            <a href="<?php echo esc_url(home_url('/book-appointment')); ?>"><?php _e('Book Appointment', 'medical-clinic'); ?></a>
+        </li>
+        <li class="menu-item<?php if (is_page('contact')) echo ' current-menu-item'; ?>">
+            <a href="<?php echo esc_url(home_url('/contact')); ?>"><?php _e('Contact', 'medical-clinic'); ?></a>
+        </li>
+        <?php if (is_user_logged_in() && medical_clinic_is_patient()): ?>
+        <li class="menu-item<?php if (is_page('patient-portal')) echo ' current-menu-item'; ?>">
+            <a href="<?php echo esc_url(home_url('/patient-portal')); ?>"><?php _e('My Portal', 'medical-clinic'); ?></a>
+        </li>
+        <?php endif; ?>
+    </ul>
+    <?php
 }

@@ -103,6 +103,26 @@
             $(this).removeClass('error');
         });
 
+        // Tab switching for patient portal
+        $('.tab-button').on('click', function() {
+            var $button = $(this);
+            var tabId = $button.data('tab');
+
+            // Remove active class from all buttons and tabs
+            $('.tab-button').removeClass('active');
+            $('.tab-content').removeClass('active');
+
+            // Add active class to clicked button and corresponding tab
+            $button.addClass('active');
+            $('#' + tabId + '-tab').addClass('active');
+        });
+
+        // Switch to login tab when "Login here" is clicked
+        $('.switch-to-login').on('click', function(e) {
+            e.preventDefault();
+            $('.tab-button[data-tab="login"]').trigger('click');
+        });
+
         // Appointment booking
         $('#appointment-form').on('submit', function(e) {
             e.preventDefault();
