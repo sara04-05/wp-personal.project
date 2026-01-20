@@ -1,0 +1,2 @@
+/* Theme Screenshot Placeholder */
+/* This file should be replaced with an actual screenshot.png image (1200x900px) showing the theme in action */
