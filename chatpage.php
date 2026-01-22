@@ -369,6 +369,7 @@ Explain key sections briefly
 
 Do NOT omit any feature listed above
  -->
+
 <!-- 
  Great choice — a **Medical Clinic WordPress theme** is perfect for a custom, advanced project. Since you’re coding it yourself (not using templates), you can show real-world functionality and strong UX. Below are **well-structured ideas of what to add to the site**, organized by sections and features, from basic to advanced.
 
@@ -589,25 +590,3 @@ Since you’re coding everything:
   * Emergency banner toggle
 * Schema markup for medical SEO
 * Fully responsive design
-
----
-
-## ⭐ Extra “Wow” Features (Optional)
-
-* AI health chatbot (mock or real)
-* Medication reminder system
-* Interactive clinic map
-* Online bill payment UI
-* Health risk calculator
-
----
-
-If you want, I can:
-
-* Help you **structure the theme folders**
-* Create **custom post types code**
-* Design **database structure for appointments**
-* Suggest **UI wireframe layouts**
-* Help you **name your theme professionally**
-
-Just tell me what level this project is for (college / portfolio / freelance / production). -->
