@@ -1,0 +1,21 @@
+/*
+Theme Name: Medical Clinic
+Theme URI: https://example.com/medical-clinic
+Author: Your Name
+Author URI: https://example.com
+Description: A modular, accessible, responsive, and production-ready Medical Clinic WordPress theme.
+Version: 1.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: medical-clinic
+Tags: medical, clinic, health, responsive, accessibility
+*/
+
+@import url('assets/css/main.css');
+
+/* Basic Reset */
+html { box-sizing: border-box; }
+*, *:before, *:after { box-sizing: inherit; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #f8f9fa; color: #222; }
+
+/* ...more styles in assets/css/main.css... */
