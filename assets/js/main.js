@@ -8,6 +8,14 @@ if (menuToggle && primaryMenu) {
         this.setAttribute('aria-expanded', !expanded);
         primaryMenu.classList.toggle('open');
     });
+
+    // Close menu on ESC key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && primaryMenu.classList.contains('open')) {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            primaryMenu.classList.remove('open');
+        }
+    });
 }
 
 // Testimonials slider (vanilla JS)
