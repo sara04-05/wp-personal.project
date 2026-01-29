@@ -6,10 +6,17 @@
 get_header();
 ?>
 
-<section class="hero-section">
-    <div class="hero-content">
-        <h1>Our Services</h1>
-        <p>Comprehensive healthcare services tailored for you and your family. From routine check-ups to specialized care, we're here for all your needs.</p>
+<section class="hero-section" role="banner" aria-label="Our Services">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 class="hero-headline">Our Services</h1>
+            <p class="hero-subheading">Comprehensive healthcare services tailored for you and your family. From routine check-ups to specialized care, we're here for all your needs.</p>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
     </div>
 </section>
 
@@ -50,104 +57,7 @@ get_header();
     </div>
 </section>
 
-<style>
-.hero-section {
-    background: linear-gradient(135deg, #87ceeb, #ff6b9d);
-    padding: 60px 0;
-    text-align: center;
-}
-
-.hero-content h1 {
-    color: #ff6b9d;
-    font-size: 2.5em;
-    margin-bottom: 10px;
-}
-
-.hero-content p {
-    color: #333;
-    font-size: 1.2em;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.services-section {
-    padding: 40px 0;
-    background-color: #f0f8ff;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-}
-
-.service-card {
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    padding: 20px;
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-}
-
-.service-card:hover, .service-card:focus {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
-}
-
-.service-icon {
-    font-size: 3em;
-    margin-bottom: 15px;
-}
-
-.service-title {
-    color: #ff6b9d;
-    font-size: 1.5em;
-    margin-bottom: 10px;
-}
-
-.service-description {
-    color: #333;
-    line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-    .services-grid {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const serviceCards = document.querySelectorAll('.service-card');
-    
-    serviceCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.classList.add('highlighted');
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.classList.remove('highlighted');
-        });
-        
-        card.addEventListener('focus', function() {
-            this.classList.add('highlighted');
-        });
-        
-        card.addEventListener('blur', function() {
-            this.classList.remove('highlighted');
-        });
-    });
-});
-</script>
+<!-- Styles and scripts moved to assets/css/main.css and assets/js/main.js -->
 
 <?php
 get_footer();

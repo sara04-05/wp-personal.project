@@ -6,10 +6,17 @@
 get_header();
 ?>
 
-<section class="hero-section">
-    <div class="hero-content">
-        <h1>Our Doctors</h1>
-        <p>Meet our dedicated team of healthcare professionals committed to your family's well-being.</p>
+<section class="hero-section" role="banner" aria-label="Our Doctors">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 class="hero-headline">Our Doctors</h1>
+            <p class="hero-subheading">Meet our dedicated team of healthcare professionals committed to your family's well-being.</p>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
     </div>
 </section>
 
@@ -74,118 +81,7 @@ get_header();
     </div>
 </section>
 
-<style>
-.hero-section {
-    background: linear-gradient(135deg, #87ceeb, #ff6b9d);
-    padding: 60px 0;
-    text-align: center;
-}
-
-.hero-content h1 {
-    color: #ff6b9d;
-    font-size: 2.5em;
-    margin-bottom: 10px;
-}
-
-.hero-content p {
-    color: #333;
-    font-size: 1.2em;
-}
-
-.doctors-grid {
-    padding: 40px 0;
-    background-color: #f0f8ff;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.doctors-wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-}
-
-.doctor-card {
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    padding: 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-
-.doctor-card:hover, .doctor-card:focus {
-    transform: translateY(-5px);
-}
-
-.doctor-photo {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 15px;
-}
-
-.doctor-name {
-    color: #ff6b9d;
-    font-size: 1.5em;
-    margin-bottom: 5px;
-}
-
-.doctor-specialty {
-    color: #666;
-    font-style: italic;
-    margin-bottom: 15px;
-}
-
-.doctor-bio-short {
-    color: #333;
-    margin-bottom: 15px;
-}
-
-.doctor-details {
-    color: #000;
-    text-align: left;
-}
-
-.doctor-card.expanded .doctor-details {
-    display: block;
-}
-
-@media (max-width: 768px) {
-    .doctors-wrapper {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const doctorCards = document.querySelectorAll('.doctor-card');
-    
-    doctorCards.forEach(card => {
-        card.addEventListener('click', function() {
-            this.classList.toggle('expanded');
-            const expanded = this.classList.contains('expanded');
-            this.setAttribute('aria-expanded', expanded);
-        });
-        
-        card.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                this.classList.toggle('expanded');
-                const expanded = this.classList.contains('expanded');
-                this.setAttribute('aria-expanded', expanded);
-            }
-        });
-    });
-});
-</script>
+<!-- Styles and scripts moved to assets/css/main.css and assets/js/main.js -->
 
 <?php
 get_footer();

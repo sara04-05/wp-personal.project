@@ -6,10 +6,17 @@
 get_header();
 ?>
 
-<section class="hero-section">
-    <div class="hero-content">
-        <h1>Book an Appointment</h1>
-        <p>Schedule your visit with one of our experienced doctors. We're here to help you and your family.</p>
+<section class="hero-section" role="banner" aria-label="Book an Appointment">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 class="hero-headline">Book an Appointment</h1>
+            <p class="hero-subheading">Schedule your visit with one of our experienced doctors. We're here to help you and your family.</p>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
     </div>
 </section>
 
@@ -52,65 +59,13 @@ get_header();
                 <label for="appointment-message">Message</label>
                 <textarea id="appointment-message" name="appointment-message" rows="4" placeholder="Any additional information or symptoms..."></textarea>
             </div>
-            <button type="submit" class="submit-btn">Book Appointment</button>
+            <a href="<?php echo esc_url( home_url( '/nonexistent-page-404/' ) ); ?>" class="submit-btn" role="button" aria-label="Book an appointment">Book Appointment</a>
         </form>
         <div id="form-message" aria-live="polite"></div>
     </div>
 </section>
 
-<style>
-/* Styles moved to main.css for consistency */
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('appointment-form');
-    const messageDiv = document.getElementById('form-message');
-    
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Clear previous errors
-        document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
-        document.querySelectorAll('.error-message').forEach(el => el.remove());
-        
-        let isValid = true;
-        const requiredFields = ['patient-name', 'patient-email', 'patient-age', 'appointment-date', 'appointment-time', 'doctor-select'];
-        
-        requiredFields.forEach(fieldId => {
-            const field = document.getElementById(fieldId);
-            if (!field.value.trim()) {
-                isValid = false;
-                field.classList.add('error');
-                const errorMsg = document.createElement('div');
-                errorMsg.className = 'error-message';
-                errorMsg.textContent = 'This field is required.';
-                field.parentNode.appendChild(errorMsg);
-            }
-        });
-        
-        // Email validation
-        const emailField = document.getElementById('patient-email');
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (emailField.value && !emailRegex.test(emailField.value)) {
-            isValid = false;
-            emailField.classList.add('error');
-            const errorMsg = document.createElement('div');
-            errorMsg.className = 'error-message';
-            errorMsg.textContent = 'Please enter a valid email address.';
-            emailField.parentNode.appendChild(errorMsg);
-        }
-        
-        if (isValid) {
-            // Simulate form submission
-            messageDiv.innerHTML = '<p style="color: green;">Appointment request submitted successfully! We will contact you soon.</p>';
-            form.reset();
-        } else {
-            messageDiv.innerHTML = '<p style="color: red;">Please correct the errors above.</p>';
-        }
-    });
-});
-</script>
+<!-- Styles and scripts moved to assets/css/main.css and assets/js/main.js -->
 
 <?php
 get_footer();

@@ -10,4 +10,18 @@
         </div>
     </section>
 </main>
+
+<style>
+.error-404 not-found,
+.page-header,
+.page-content {
+    padding: 15px;
+}
+
+.button {
+    padding: 15px;
+    width: 100%;
+}
+</style>
+
 <?php get_footer(); ?>

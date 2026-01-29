@@ -6,10 +6,17 @@
 get_header();
 ?>
 
-<section class="hero-section">
-    <div class="hero-content">
-        <h1>Contact Us</h1>
-        <p>Get in touch with our team. We're here to answer your questions and provide the care you need.</p>
+<section class="hero-section" role="banner" aria-label="Contact Us">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 class="hero-headline">Contact Us</h1>
+            <p class="hero-subheading">Get in touch with our team. We're here to answer your questions and provide the care you need.</p>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
     </div>
 </section>
 
@@ -33,7 +40,7 @@ get_header();
                 <label for="contact-message">Message *</label>
                 <textarea id="contact-message" name="contact-message" rows="5" required aria-required="true"></textarea>
             </div>
-            <button type="submit" class="submit-btn">Send Message</button>
+            <a href="<?php echo esc_url( home_url( '/nonexistent-page-404/' ) ); ?>" class="submit-btn" role="button" aria-label="Submit contact message">Send Message</a>
         </form>
         <div id="form-message" aria-live="polite"></div>
     </div>
@@ -59,59 +66,7 @@ get_header();
     </div>
 </section>
 
-<style>
-/* Styles moved to main.css for consistency */
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('contact-form');
-    const messageDiv = document.getElementById('form-message');
-    
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Clear previous errors
-        document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
-        document.querySelectorAll('.error-message').forEach(el => el.remove());
-        
-        let isValid = true;
-        const requiredFields = ['contact-name', 'contact-email', 'contact-subject', 'contact-message'];
-        
-        requiredFields.forEach(fieldId => {
-            const field = document.getElementById(fieldId);
-            if (!field.value.trim()) {
-                isValid = false;
-                field.classList.add('error');
-                const errorMsg = document.createElement('div');
-                errorMsg.className = 'error-message';
-                errorMsg.textContent = 'This field is required.';
-                field.parentNode.appendChild(errorMsg);
-            }
-        });
-        
-        // Email validation
-        const emailField = document.getElementById('contact-email');
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (emailField.value && !emailRegex.test(emailField.value)) {
-            isValid = false;
-            emailField.classList.add('error');
-            const errorMsg = document.createElement('div');
-            errorMsg.className = 'error-message';
-            errorMsg.textContent = 'Please enter a valid email address.';
-            emailField.parentNode.appendChild(errorMsg);
-        }
-        
-        if (isValid) {
-            // Simulate form submission
-            messageDiv.innerHTML = '<p style="color: green;">Message sent successfully! We will get back to you soon.</p>';
-            form.reset();
-        } else {
-            messageDiv.innerHTML = '<p style="color: red;">Please correct the errors above.</p>';
-        }
-    });
-});
-</script>
+<!-- Styles and scripts moved to assets/css/main.css and assets/js/main.js -->
 
 <?php
 get_footer();
