@@ -21,6 +21,17 @@ function medical_clinic_enqueue_scripts() {
     wp_enqueue_script('medical-clinic-main', get_template_directory_uri() . '/assets/js/main.js', array(), '1.0', true);
 }
 add_action('wp_enqueue_scripts', 'medical_clinic_enqueue_scripts');
+function fix_search_query_everywhere( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
+
+        // Make sure search includes posts
+        $query->set( 'post_type', 'any' );
+
+        // Optional: ensure published content only
+        $query->set( 'post_status', 'publish' );
+    }
+}
+add_action( 'pre_get_posts', 'fix_search_query_everywhere' );
 
 // Register widget areas
 function medical_clinic_widgets_init() {
